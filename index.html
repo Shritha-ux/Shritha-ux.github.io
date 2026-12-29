@@ -1,146 +1,227 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shritha Kothuru | Research Portfolio</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 820px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #1f2937;
-      background: #fafafa;
-    }
-    h1 { margin-bottom: 4px; color: #111827; }
-    h2 {
-      margin-top: 32px;
-      border-bottom: 2px solid #e5e7eb;
-      padding-bottom: 4px;
-      color: #111827;
-    }
-    .subtitle { color: #4b5563; margin-top: 0; }
-    .links a {
-      margin-right: 14px;
-      color: #2563eb;
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .badge {
-      display: inline-block;
-      background: #eff6ff;
-      color: #1d4ed8;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 0.85em;
-      margin-right: 6px;
-      margin-bottom: 6px;
-    }
-    img {
-      max-width: 100%;
-      border-radius: 6px;
-      margin-top: 10px;
-      border: 1px solid #e5e7eb;
-    }
-    .availability {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin-top: 20px;
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shritha Kothuru | Portfolio</title>
+<meta name="description" content="Shritha Kothuru: biomedical imaging, computational neuroscience and life sciences.">
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--s:#0b0b0b;--s2:#121212;--l:rgba(255,255,255,.1);--lh:rgba(255,255,255,.28);--t:#f5f5f3;--m:#8f8f94;--f:#5e5e63;--ink:255,255,255;color-scheme:dark}
+[data-theme=light]{--bg:#f6f6f4;--s:#efefed;--s2:#e8e8e5;--l:rgba(0,0,0,.12);--lh:rgba(0,0,0,.35);--t:#0a0a0a;--m:#56565b;--f:#85858a;--ink:0,0,0;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--t);font:1rem/1.65 Inter,sans-serif}
+h1,h2,h3{font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.04em;line-height:1.08}
+h1{font-size:clamp(3.2rem,11vw,8.5rem);font-weight:700}h2{font-size:clamp(2rem,5vw,3.6rem)}h3{font-size:1.4rem;margin-bottom:.4rem}
+a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:1px solid var(--t);outline-offset:4px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+.w{max-width:74rem;margin:auto;padding:0 clamp(1.25rem,4vw,3rem)}
+.mono{font:.72rem/1.7 'JetBrains Mono',monospace;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--m)}
+.num{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}.m{color:var(--m)}
+#prog{position:fixed;top:0;left:0;width:100%;height:1px;background:var(--t);transform:scaleX(0);transform-origin:0;z-index:9}
+header{position:fixed;inset:0 0 auto;z-index:8;transition:background .3s}header.on{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+header .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1rem;padding-block:1rem}
+header a{text-decoration:none;font-size:.85rem}nav{display:flex;gap:clamp(.7rem,2.5vw,1.8rem);align-items:center;position:relative}
+nav a{color:var(--m)}nav a.on,nav a:hover{color:var(--t)}#ind{position:absolute;bottom:-4px;left:0;height:1px;width:0;background:var(--t);transition:.35s}
+button{font:500 .85rem Inter,sans-serif;background:none;border:0;color:inherit;cursor:pointer}
+.btn{display:inline-block;border:1px solid var(--lh);padding:.75rem 1.3rem;text-decoration:none;font-size:.9rem;transition:.25s}
+.btn:hover{background:var(--t);color:var(--bg)}.solid{background:var(--t);color:var(--bg);border-color:var(--t)}.solid:hover{background:transparent;color:var(--t)}
+.ar{display:inline-block;transition:transform .25s}a:hover .ar{transform:translateX(4px)}
+.row{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:7rem;padding-bottom:1.5rem}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}.mask>span{display:block;animation:up .75s cubic-bezier(.16,1,.3,1) both}@keyframes up{from{transform:translateY(105%)}}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}.four{grid-template-columns:repeat(4,1fr);gap:1rem;border-top:1px solid var(--l);margin-top:3rem;padding-top:1.25rem}
+.big{display:block;font-size:clamp(1.5rem,3vw,2.4rem)}
+section.band{padding-top:7rem;position:relative}
+.ghost{position:absolute;top:3rem;left:0;font:700 clamp(5rem,19vw,17rem)/1 'Inter Tight',sans-serif;color:var(--t);opacity:.035;white-space:nowrap;pointer-events:none;letter-spacing:-.045em}
+.rule{height:1px;background:var(--lh);transform:scaleX(0);transform-origin:0;transition:transform 1s cubic-bezier(.16,1,.3,1);margin-bottom:1.5rem}.rule.in{transform:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem}
+.stick{position:sticky;top:6rem;align-self:start}
+.block{min-height:42vh;border-top:1px solid var(--l);padding:1.5rem 0}
+#steps{position:relative;list-style:none;margin:1rem 0}#steps button{display:block;height:2.6rem;padding-left:1.2rem;color:var(--m);text-align:left;width:100%}#steps button[aria-current=step]{color:var(--t)}
+#mark{position:absolute;left:0;top:.7rem;width:2px;height:1.2rem;background:var(--t);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+#read{border-top:1px solid var(--l);padding-top:1rem;min-height:5rem}
+.note{border:1px solid var(--l);padding:1.25rem;color:var(--m);background:var(--bg)}
+.find{border-top:1px solid var(--l);padding:1.5rem 0;background:linear-gradient(90deg,var(--bg),transparent)}
+.tabs button{padding:.3rem 0;margin-right:1.2rem;color:var(--m);border-bottom:1px solid transparent}.tabs button[aria-pressed=true]{color:var(--t);border-color:var(--t)}
+figure{border:1px solid var(--l);background:var(--s);padding:1.25rem}svg{width:100%;max-height:32vh;display:block}
+.bar{margin:.6rem 0}.bar i{display:block;height:2px;background:var(--t);transition:width .6s}input{width:100%;accent-color:var(--t)}
+summary{cursor:pointer;padding:1rem 0;border-block:1px solid var(--l)}details p,details li{margin-top:.8rem;color:var(--m)}ol{padding-left:1.2rem}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1rem}
+.metrics{margin:3rem 0}.metrics>div{border-top:1px solid var(--l);padding-top:1rem}
+.item{display:grid;grid-template-columns:3rem 1fr;border-top:1px solid var(--l);padding:1.1rem 0;transition:background .3s}.item div{transition:transform .3s}.item p{color:var(--m);max-height:0;opacity:0;overflow:hidden;transition:.35s}
+.item:hover,.item:focus{background:var(--s2)}.item:hover div,.item:focus div{transform:translateX(10px)}.item:hover p,.item:focus p{max-height:6rem;opacity:1}
+@media(hover:none){.item p{max-height:none;opacity:1}}
+.led{display:grid;grid-template-columns:14rem 1fr;gap:1rem;border-top:1px solid var(--l);padding:1.75rem 0}
+.views{display:grid;margin-top:1.5rem}.views>div{grid-area:1/1;min-width:0;transition:opacity .4s,visibility .4s}.views .off{opacity:0;visibility:hidden}
+#web{background:var(--s);border:1px solid var(--l);padding:clamp(1.25rem,4vw,2.5rem)}#web h3{margin-top:1.75rem}#web p{margin-bottom:.6rem}
+iframe{width:100%;height:80vh;border:1px solid var(--lh)}
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s cubic-bezier(.16,1,.3,1)}.js .rv.in{opacity:1;transform:none}
+footer .row{justify-content:space-between;border-top:1px solid var(--l);padding-block:1.5rem}
+@media(max-width:800px){.split,.led,.cols{grid-template-columns:1fr}.split{gap:2rem}.four{grid-template-columns:1fr 1fr}.stick{position:static}.block{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.rule{transform:none}}
+</style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.theme||'dark'}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas><div id="prog"></div>
+<header><div class="w"><a href="#hero">Shritha Kothuru</a><nav aria-label="Main"><a href="#neurolock">Research</a><a href="#omnibio">OmniBio</a><a href="#activities">Activities</a><a href="#resume">Résumé</a><a href="#contact">Contact</a><i id="ind"></i>
+<button id="mode" aria-label="Toggle light mode"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor"/><path d="M7 1a6 6 0 010 12z" fill="currentColor"/></svg></button></nav></div></header>
+<main>
+<section id="hero" class="w">
+<p class="mono">9th grade · Class of 2030 · Mountain House, CA</p>
+<h1><span class="mask"><span>Shritha</span></span><span class="mask"><span style="animation-delay:.08s">Kothuru</span></span></h1>
+<h3 class="mask"><span style="animation-delay:.14s">Biomedical Imaging, Computational Neuroscience &amp; Life Sciences</span></h3>
+<p class="m" style="max-width:36rem;margin:.75rem 0 1.5rem">Independent student researcher investigating molecular barriers to axonal regeneration, standardized bioimage quantification, and free hands-on science education.</p>
+<div class="row"><a class="btn solid" href="#neurolock">View Research <span class="ar">→</span></a><a class="btn" href="#resume">Résumé PDF</a><button data-copy="Copied">kothurushritha@gmail.com</button></div>
+<div class="cols four">
+<div><b class="big num" data-n="50000">50,000</b><span class="m">Molecules screened (NeuroLock)</span></div>
+<div><b class="big num" data-n="4.82" data-s="×">4.82×</b><span class="m"><em>Rtn4</em> Gray/White enrichment</span></div>
+<div><b class="big num">501(c)(3)</b><span class="m">Fiscally sponsored nonprofit founder · 24 labs</span></div>
+<div><b class="big num" data-n="4.43" data-s=" W">4.43 W</b><span class="m">4.00 UW GPA · MHHS</span></div></div>
+<p class="mono" style="margin-top:1rem">Available 8–15+ hrs/week (school year &amp; summer) · Remote imaging or lab support · References on request.</p>
+</section>
 
-  <!-- Header -->
-  <h1>Shritha Kothuru</h1>
-  <p class="subtitle">
-    High School Researcher · Biomedical Imaging & Biology · Mountain House HS (Class of 2030)
-  </p>
-  <p class="links">
-    <a href="mailto:YOUR_EMAIL@gmail.com">Email</a>
-    <a href="https://github.com/YOUR_USERNAME" target="_blank">GitHub</a>
-    <a href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank">LinkedIn</a>
-    <a href="resume.pdf" target="_blank">Resume (PDF)</a>
-  </p>
+<section id="neurolock" class="band"><div class="ghost" aria-hidden="true">NEUROLOCK</div><div class="w">
+<div class="rule"></div><p class="mono">01 / Flagship computational research · 2026–Present</p><h2>NeuroLock</h2>
+<p class="m">Integrated Computational Intelligence Framework for Investigating Molecular Barriers to Axonal Regeneration</p><p>Project Lead &amp; Computational Framework Developer</p>
+<div class="split"><div class="stick"><p class="mono">Pipeline</p><ol id="steps"><i id="mark"></i></ol><p id="read" aria-live="polite"></p></div>
+<div>
+<article class="block rv"><h3>Virtual screening</h3><p>Screening of <b data-n="50000">50,000</b> molecular structures targeting Nogo-66 receptor 1 (NgR1), a growth-inhibitory barrier following spinal cord injury.</p></article>
+<article class="block rv"><h3>Scaffold-aware XGBoost</h3><p>Machine learning paired with the screen to model and rank candidates while accounting for molecular scaffolds.</p></article>
+<article class="block rv"><h3>SHAP attribution</h3><p>Explainable AI showing which features drive model predictions.</p></article>
+<article class="block rv"><h3>ADMET profiling</h3><p>Computational pharmacokinetic profiling of candidates.</p></article>
+<article class="block rv"><h3>Molecular dynamics</h3><p><b data-n="150">150</b> ns of exploratory MD simulations with statistical reliability and quantitative uncertainty assessments.</p></article>
+<p class="note">AI-assisted programming and scientific guidance are transparently disclosed. NeuroLock focuses on reproducible, molecular-level hypothesis generation without overclaiming experimental efficacy. Manuscript preparation, competition presentation, and publication planning are underway.</p></div></div></div></section>
 
-  <p>
-    Student researcher focused on <strong>quantitative biomedical imaging, microscopy analysis, and translational biology</strong>.
-    Experienced with Fiji/ImageJ pipelines, independent research projects, and healthcare leadership.
-  </p>
+<section id="rtn4" class="band"><div class="ghost" aria-hidden="true">RTN4</div><div class="w">
+<div class="rule"></div><p class="mono">02 / Bioimage analysis paper · December 2026</p><h2><em>Rtn4</em> (Nogo) mRNA Quantification &amp; Soma Morphometry</h2>
+<p class="m">Independent Student Researcher &amp; Author · Allen Spinal Cord Atlas · Fiji / ImageJ (v2.x)</p>
+<div class="split"><div>
+<div class="find rv" data-tab="0"><h3>Pipeline</h3><p>Locked 0–197 8-bit grayscale threshold window, Size ≥ 15 px², n = 3 serial sections, 15 ROIs, algebraic White Matter subtraction.</p></div>
+<div class="find rv block" data-tab="0"><b class="big num" data-n="4.82" data-s="×">4.82×</b><p>(± 0.96) Gray vs. White Matter enrichment: 16.15% ± 1.92% vs. 3.45% ± 0.89%.</p></div>
+<div class="find rv block" data-tab="1"><b class="big num" data-n="1.47" data-s="×">1.47×</b><p>(± 0.10) larger somatic clusters in ventral motor horns than dorsal sensory horns: 45.55 ± 1.31 px² vs. 31.12 ± 1.63 px².</p></div>
+<div class="find rv"><b class="big num">250.05 ± 0.11</b><p>Background consistency, gray units.</p></div>
+<details><summary>Methods, OSD/CTRS Formulas &amp; References</summary>
+<p>Abstract: <em>Rtn4</em> in situ hybridization signal was quantified in serial adult mouse spinal cord sections. Gray Matter showed a larger positive area fraction than White Matter, and ventral clusters were larger than dorsal clusters. These are descriptive measurements from a small sample.</p>
+<p>White Matter subtraction: Area_WM = Area_total − Area_GM</p>
+<!-- Add your exact definitions: <p>OSD = …</p> <p>CTRS = …</p> -->
+<ol><li>Allen Institute for Brain Science. Allen Spinal Cord Atlas.</li><li>Schindelin et al. (2012). Fiji: an open-source platform for biological-image analysis. Nat Methods 9:676–682.</li><li>Schwab &amp; Strittmatter (2014). Nogo limits neural plasticity and recovery from injury. Curr Opin Neurobiol 27:53–60.</li><li>GrandPré et al. (2000). Identification of the Nogo inhibitor of axon regeneration as a Reticulon protein. Nature 403:439–444.</li></ol></details></div>
+<div class="stick"><figure><div class="tabs"><button data-t="0">Compartments</button><button data-t="1">Cluster Size</button></div>
+<svg viewBox="0 0 300 250" role="img" aria-label="Spinal cord schematic, dorsal at top" fill="none" stroke="currentColor">
+<ellipse cx="150" cy="125" rx="140" ry="115"/><g id="signal"><path id="gm" fill="currentColor" d="M140 115C115 100 95 60 75 40C62 55 90 100 98 122C55 145 55 205 90 212C128 218 126 155 150 140C174 155 172 218 210 212C245 205 245 145 202 122C210 100 238 55 225 40C205 60 185 100 160 115Z"/><g id="dots" fill="currentColor" stroke="none"></g></g><path id="mid" d="M20 128H280" stroke-dasharray="3 5"/><circle cx="150" cy="128" r="4"/></svg>
+<div class="bar"><span id="a"></span><i></i></div><div class="bar"><span id="b"></span><i></i></div>
+<label class="mono" for="th">8-bit threshold <b id="tv">197</b></label><input id="th" type="range" min="0" max="255" value="197">
+<figcaption class="mono">Illustrative diagram visualizing reported study metrics. Slider changes contrast only.</figcaption></figure>
+<!-- FIJI SCREENSHOT: upload fiji-demo.png, then uncomment
+<img src="fiji-demo.png" alt="Fiji analysis of a spinal cord section" style="width:100%">
+--></div></div></div></section>
 
-  <!-- Availability / Lab Readiness -->
-  <div class="availability">
-    <strong>Lab Readiness & Availability:</strong> Available for <strong>[X] hrs/week</strong> during the school year
-    and <strong>[Y] hrs/week</strong> in summer 2027. Open to remote image-analysis/computational support as well as
-    in-person lab work. References available upon request.
-  </div>
+<section id="omnibio" class="band"><div class="ghost" aria-hidden="true">OMNIBIO</div><div class="w">
+<div class="rule"></div><div class="head"><div><p class="mono">03 / Leadership</p><h2>OmniBio Labs</h2></div><a href="https://omnibiolabs.org">omnibiolabs.org ↗</a></div>
+<p class="m">Executive Founder &amp; Director · 2026–Present · Mountain House, CA · Fiscally sponsored by The Hack Foundation, a 501(c)(3) (EIN: 81-2908499)</p>
+<p>Bringing free, hands-on molecular biology, genetics, and bio-design workshops to K–8 and high school students.</p>
+<div class="cols metrics"><div><b class="big num" data-n="24">24</b>NGSS-aligned modular labs</div><div><b class="big num" data-n="60" data-s="+">60+</b>Biotech &amp; education orgs contacted</div><div><b class="big num">Lab #01</b>Pilot package ready: Strawberry DNA Extraction, with scripts, safety protocols, slides, pre/post quizzes</div></div>
+<div id="labs"></div>
+<p class="m" style="margin-top:1.5rem">Fiscal operations run through HCB, supported by grassroots seed funding and outreach for in-kind equipment.</p></div></section>
 
-  <!-- Selected Research & Projects -->
-  <h2>Selected Research & Projects</h2>
+<section id="activities" class="band"><div class="ghost" aria-hidden="true">ARCHIVE</div><div class="w">
+<div class="rule"></div><h2 style="margin-bottom:2rem">Competitions, academics &amp; skills</h2>
+<div class="led rv"><p class="mono">Research fairs</p><div><h3>STEAM Fair &amp; SacSTEM</h3><p class="m">Science, technology, engineering, arts &amp; mathematics research fair participation.</p><!-- Insert exact project title, division, or result here --></div></div>
+<div class="led rv"><p class="mono">Cal-HOSA · 2026–Present</p><div><h3>Research Poster Competitor, California</h3><p class="m">Collaborative team research poster on Valley Fever misdiagnosis, exploring an early-stage patent filing pathway.</p></div></div>
+<div class="led rv"><p class="mono">USABO Club · 2026–Present</p><div><h3>Club Treasurer &amp; Competitor, Mountain House HS</h3><p class="m">Overseeing financial operations, budgeting, and fundraising while competing in the USA Biology Olympiad and preparing for USESO and science/engineering research fairs.</p></div></div>
+<div class="led rv"><p class="mono">Education · Expected June 2030</p><div><h3>Mountain House High School (9th Grade)</h3><p class="m"><span data-n="4.43">4.43</span> Weighted / 4.00 Unweighted GPA. Completed: HIST 2B. Planned: BIOL 11, PSYC 1000, HIST C1001. Prep: SAT, USABO, USESO.</p></div></div>
+<div class="cols metrics"><div><h3>Bioimage Analysis</h3><p class="m">Fiji / ImageJ (v2.x), 8-bit thresholding, ROI segmentation, optical densitometry (OSD/CTRS), particle morphometry, macro recording.</p></div><div><h3>Computational &amp; Data</h3><p class="m">Virtual screening workflows, XGBoost / SHAP concepts, molecular dynamics analysis, Git / GitHub, statistical reporting.</p></div><div><h3>Research Practice</h3><p class="m">Allen Spinal Cord Atlas, PubMed / bioRxiv literature review, scientific writing &amp; manuscript prep.</p></div></div>
+<p class="mono">Beyond the lab</p><div class="cols metrics" style="margin-top:.5rem"><div><h3>Community Tutoring</h3><p class="m">Launching a free online group &amp; 1-on-1 tutoring program partnering with a local middle school.</p></div><div><h3>Clinical Exposure</h3><p class="m">Planning patient-care volunteering at local nursing homes.</p></div><div><h3>Bharatanatyam</h3><p class="m">Classical dancer progressing toward an Arangetram performance.</p></div></div></div></section>
 
-  <div class="card">
-    <h3>NeuroLock Project</h3>
-    <p><strong>Role:</strong> [Your Role] · <strong>Status:</strong> [Ongoing / Patent Pending / Completed]</p>
-    <p>[1-sentence problem statement + 1–2 sentences on what you built/tested and a concrete metric or outcome.]</p>
-    <span class="badge">Patent / IP</span>
-    <span class="badge">Neuroscience / Bio</span>
-    <!-- Uncomment after uploading neurolock.png -->
-    <!-- <img src="neurolock.png" alt="NeuroLock project diagram"> -->
-  </div>
+<section id="resume" class="band w"><div class="rule"></div>
+<div class="head"><h2>Résumé</h2><div class="row"><a href="resume.pdf" download>Download PDF ↓</a><a href="resume.pdf" target="_blank" rel="noopener">Open Fullscreen ↗</a><span class="tabs"><button data-v="0" aria-pressed="true">Web View</button><button data-v="1" aria-pressed="false">PDF Embed</button></span></div></div>
+<div class="views"><div id="web">
+<p><b>Shritha Kothuru</b> · 9th Grade · Class of 2030</p><p class="m">kothurushritha@gmail.com · shritha-ux.github.io · Mountain House, CA</p>
+<h3>Summary</h3><p>9th-grade independent student researcher specializing in computational neuroscience, molecular modeling, and quantitative bioimage analysis. Experienced in architecting reproducible Fiji/ImageJ morphometry pipelines, leading large-scale virtual screening and molecular dynamics investigations, and scaling free STEM education as founder of a 501(c)(3) fiscally sponsored nonprofit.</p>
+<h3>Research &amp; publications</h3><p><b>NeuroLock</b>, Project Lead &amp; Computational Framework Developer, 2026–Present. Virtual screening of 50,000 structures against NgR1, scaffold-aware XGBoost, SHAP, ADMET profiling, 150 ns exploratory MD. Manuscript preparation underway.</p><p><b><em>Rtn4</em> (Nogo) mRNA Quantification &amp; Soma Morphometry</b>, Independent Student Researcher &amp; Author, December 2026. 4.82× (± 0.96) Gray Matter enrichment; 1.47× (± 0.10) larger ventral clusters.</p>
+<h3>Leadership &amp; experience</h3><p><b>OmniBio Labs</b>, Executive Founder &amp; Director: 24-lab curriculum, Lab #01 pilot, HCB operations, seed funding, outreach to 60+ organizations.</p><p><b>USABO Club</b>, Treasurer &amp; Competitor. <b>Cal-HOSA</b>, Research Poster Competitor (Valley Fever misdiagnosis).</p>
+<h3>Education</h3><p>Mountain House High School, expected June 2030. GPA 4.43 W / 4.00 UW. Completed HIST 2B; planned BIOL 11, PSYC 1000, HIST C1001. SAT, USABO, USESO.</p>
+<h3>Skills, availability &amp; interests</h3><p>Bioimage analysis, computational &amp; data work, and research practice as listed above. 8–15+ hrs/week. Community tutoring, clinical exposure, Bharatanatyam.</p></div>
+<div id="pdf" class="off"><iframe data-src="resume.pdf#view=FitH" title="Shritha Kothuru Research Resume"></iframe><p><a href="resume.pdf">Preview not showing? Open the PDF.</a></p></div></div></section>
 
-  <div class="card">
-    <h3>OmniBio Labs</h3>
-    <p><strong>Role:</strong> [Your Role] · <strong>Focus:</strong> [e.g., Microscopy / Assay Analysis]</p>
-    <p>[1–2 sentences on what you did and any measurable numbers, images processed, or experiments supported.]</p>
-    <span class="badge">Biomedical Research</span>
-    <span class="badge">Lab Methods</span>
-  </div>
+<section id="contact" class="w" style="padding-top:12rem;padding-bottom:14rem">
+<h2 style="max-width:18ch;margin-bottom:2rem">Open to research mentorship, remote bioimaging, and lab collaboration.</h2>
+<button data-copy="Copied to clipboard" style="font-size:clamp(1.1rem,4vw,2rem);text-decoration:underline">kothurushritha@gmail.com</button>
+<div class="row" style="margin-top:2.5rem"><a href="https://github.com/Shritha-ux">GitHub ↗</a><a href="https://www.linkedin.com/in/shritha-kothuru-9a1943435">LinkedIn ↗</a><a href="https://omnibiolabs.org">OmniBio Labs ↗</a><a href="resume.pdf">Résumé PDF ↗</a></div></section>
+</main>
+<footer class="w"><div class="row mono"><span>© 2026 Shritha Kothuru</span><span>Mountain House, CA</span><span>GitHub Pages</span></div></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=v=>Math.max(0,Math.min(1,v));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#mode').onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==='dark'?'light':'dark';try{localStorage.theme=d.theme}catch(e){}if(still)draw(0)};
+$$('[data-copy]').forEach(b=>b.onclick=async()=>{const old='kothurushritha@gmail.com';try{await navigator.clipboard.writeText(old);b.textContent=b.dataset.copy;setTimeout(()=>b.textContent=old,1800)}catch(e){location.href='mailto:'+old}});
 
-  <div class="card">
-    <h3>Quantitative Bioimage Analysis (Fiji / ImageJ)</h3>
-    <p>
-      Automated segmentation, thresholding, particle counting, and fluorescence intensity quantification across
-      <strong>[X]+ microscopy images</strong> using custom Fiji/ImageJ macros.
-    </p>
-    <span class="badge">Fiji / ImageJ</span>
-    <span class="badge">Macros</span>
-    <span class="badge">Quantification</span>
-    <!-- Uncomment after uploading fiji-demo.png -->
-    <!-- <img src="fiji-demo.png" alt="Before and after Fiji microscopy segmentation"> -->
-  </div>
+// NeuroLock stepper
+const info=['50,000 structures screened against NgR1.','Scaffold-aware modeling and ranking.','Feature attribution for model predictions.','Computational pharmacokinetic profiling.','150 ns exploratory MD with uncertainty assessment.'];
+const blocks=$$('.block:not(.find)');
+['01 Virtual Screening','02 XGBoost','03 SHAP','04 ADMET','05 150 ns MD'].forEach((n,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent=n;b.onclick=()=>{step(i);if(innerWidth>800)blocks[i].scrollIntoView({block:'center'})};li.append(b);$('#steps').append(li)});
+let cur=-1;function step(i){if(i===cur)return;cur=i;$('#mark').style.transform=`translateY(${i*2.6}rem)`;$$('#steps button').forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));$('#read').textContent=info[i]}step(0);
 
-  <!-- Technical Skills & Training -->
-  <h2>Skills & Training</h2>
-  <ul>
-    <li><strong>Bioimaging & Tools:</strong> Fiji / ImageJ (thresholding, particle analysis, colocalization, macro recording), CellProfiler, QuPath</li>
-    <li><strong>Data & Research:</strong> Experimental documentation, literature review (PubMed/bioRxiv), statistics & plotting, Git/GitHub</li>
-    <li><strong>Relevant Training:</strong> [e.g., iBiology Microscopy Series / Global BioImaging modules — add as you complete them]</li>
-  </ul>
+// Rtn4 figure (dot positions are illustrative; dot area follows reported cluster size)
+[[108,170],[92,192],[115,197],[192,170],[208,192],[185,197],[88,65],[105,95],[212,65],[195,95]].forEach(([x,y])=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',Math.sqrt(y>128?45.55:31.12));$('#dots').append(c)});
+let tab=-1;function show(t){if(t===tab)return;tab=t;const d=[['Gray 16.15% ± 1.92%','White 3.45% ± 0.89%',90,19],['Ventral 45.55 ± 1.31 px²','Dorsal 31.12 ± 1.63 px²',91,62]][t];$('#a').textContent=d[0];$('#b').textContent=d[1];$$('.bar i').forEach((x,i)=>x.style.width=d[2+i]+'%');$$('[data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===t));$('#mid').style.opacity=t?1:.2;shade()}
+function shade(){const v=+$('#th').value;$('#tv').textContent=v;$('#signal').style.opacity=.1+.9*v/255;$('#gm').style.fillOpacity=tab?.06:.22}
+$$('[data-t]').forEach(b=>b.onclick=()=>show(+b.dataset.t));$('#th').oninput=shade;show(0);
 
-  <!-- Academics, Leadership & Achievements -->
-  <h2>Academics & Leadership</h2>
-  <ul>
-    <li><strong>GPA & Coursework:</strong> [X.XX] GPA · College classes: [List 1–3 relevant courses]</li>
-    <li><strong>Patent:</strong> [Patent title / filing status — 1 short sentence describing what it does]</li>
-    <li><strong>Competitions:</strong> USA Biology Olympiad (USABO) · Cal-HOSA [Role / Achievement]</li>
-    <li><strong>Tutoring Initiative:</strong> [Founded/led] tutoring program — tutored <strong>[X] students</strong> over <strong>[Y] hours</strong> in [subjects].</li>
-  </ul>
+// OmniBio index
+const labs=$('#labs');
+[['Strawberry DNA Extraction (Lab #01 Pilot)','Extract visible DNA from fruit.'],['P20 Micropipette Rainbow Art','Practice precise pipetting with color.'],['Forensic Gel Electrophoresis','Separate samples by size and compare patterns.'],['CRISPR Paper-Clip Gene Editing','Model cutting and editing DNA by hand.'],['Bioluminescent Dinoflagellates','Observe light produced by living cells.'],['Bacterial Gram-Stain Microscopy','Distinguish cell wall types under a microscope.']].forEach(([n,d],i)=>labs.insertAdjacentHTML('beforeend',`<div class="item" tabindex="0"><span class="mono">0${i+1}</span><div><h3>${n}</h3><p>${d}</p></div></div>`));
 
-  <!-- Footer -->
-  <p style="margin-top: 40px; font-size: 0.9em; color: #6b7280;">
-    Last updated December 2026 · Built with GitHub Pages
-  </p>
+// Résumé views
+$$('[data-v]').forEach(b=>b.onclick=()=>{const p=b.dataset.v==='1';$$('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#web').classList.toggle('off',p);$('#pdf').classList.toggle('off',!p);const f=$('iframe');if(p&&navigator.pdfViewerEnabled===false)f.hidden=true;else if(p&&!f.src)f.src=f.dataset.src});
 
+// Reveals, rules, count-ups
+const io=new IntersectionObserver(es=>es.forEach(({target:t,isIntersecting})=>{if(!isIntersecting)return;io.unobserve(t);t.classList.add('in');if(!t.dataset.n||still)return;
+ const end=+t.dataset.n,dp=(t.dataset.n.split('.')[1]||'').length,t0=performance.now();
+ const run=now=>{const p=clamp((now-t0)/1100);t.textContent=(end*(1-(1-p)**3)).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp})+(t.dataset.s||'');if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)}),{threshold:.1});
+$$('.rv,.rule,[data-n]').forEach(e=>io.observe(e));
+
+// Scroll-linked interface
+const links=$$('nav a'),bands=['neurolock','omnibio','activities','resume','contact'].map(i=>$('#'+i));
+function onScroll(){const h=innerHeight,max=document.documentElement.scrollHeight-h;$('#prog').style.transform=`scaleX(${scrollY/max||0})`;$('header').classList.toggle('on',scrollY>30);
+ let a=-1;bands.forEach((s,i)=>{if(s.getBoundingClientRect().top<h*.45)a=i});if(scrollY>max-4)a=4;links.forEach((l,i)=>l.classList.toggle('on',i===a));
+ const l=links[a],ind=$('#ind');ind.style.width=l?l.offsetWidth+'px':0;if(l)ind.style.left=l.offsetLeft+'px';
+ if(!still)$$('.ghost').forEach(g=>g.style.transform=`translateX(${g.parentElement.getBoundingClientRect().top*.12-60}px)`);
+ if(innerWidth>800){let s=0;blocks.forEach((b,i)=>{if(b.getBoundingClientRect().top<h*.55)s=i});step(s);let t=0;$$('[data-tab]').forEach(f=>{if(f.getBoundingClientRect().top<h*.55)t=+f.dataset.tab});if(t!==lastT){lastT=t;show(t)}}}
+let lastT=0;addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+// One morphing line system. Each shape maps (line v, point u) to a screen position.
+const cv=$('#bg'),x=cv.getContext('2d');let W,H,N,P;
+const TAU=Math.PI*2,sin=Math.sin,cos=Math.cos;
+const shapes=[
+ (v,u,t,g)=>{const r=(.08+v*.65)*Math.max(W,H)*(1+g*.4),a=u*TAU,q=t*.3+v*1.6,X=cos(a)*r,Y=sin(a)*r*.38;return[W*.68+X*cos(q*.3)-Y*sin(q*.3),H*.42+X*sin(q*.3)+Y*cos(q*.3)]},
+ (v,u,t,g)=>{const a=u*9+t+g*8,w=v-.5,z=w*sin(a),k=1+z*.4;return[W/2+(u-.5)*W*1.15*k,H/2+(w*cos(a)*H*.55+sin(u*TAU+t)*H*.13)*k]},
+ (v,u,t,g)=>{const a=u*TAU,l=Math.floor(v*4),r=Math.min(W,H)*(.12+(v*4-l)*.3)*(1+.08*sin(a*3+l+t)+.05*cos(a*5-t));return[W*.62+cos(a)*r*1.4,H*.5+sin(a)*r*.45+(l-1.5)*H*(.1+g*.08)]},
+ (v,u,t,g)=>{const s=.9+g*.4,X=u-.5,Y=v-.5;return[W/2+X*W*s,H/2+(Y*H*.8+sin(X*5+Y*3+t)*45+X*X*H*.6*Y)*s]},
+ (v,u,t,g)=>{const lon=v*Math.PI+t*.5+g*2,R=Math.max(W,H)*.48,a=u*Math.PI;return[W/2+R*sin(a)*cos(lon),H/2-R*cos(a)]},
+ (v,u)=>[W/2+(u-.5)*W*1.3,H*.82+(u-.5)**2*H*.4+v*v*H*.22]];
+function size(){const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);N=W<700?14:26;P=W<700?48:90}
+const marks=['neurolock','rtn4','omnibio','activities','resume'].map(i=>$('#'+i));
+const target=()=>marks.reduce((s,m)=>{const k=clamp((innerHeight*.9-m.getBoundingClientRect().top)/(innerHeight*.7));return s+k*k*(3-2*k)},0);
+let pos=0,sc=scrollY,mx=0,my=0,px=0,py=0;
+function draw(now){
+ if(!still){pos+=(target()-pos)*.07;sc+=(scrollY-sc)*.08;px+=(mx-px)*.05;py+=(my-py)*.05}
+ const i=Math.min(Math.floor(pos),4),k=pos-i,t=still?0:now*.00012+sc*.0008,g=still?0:clamp(sc/(H*3)),ink=getComputedStyle(document.documentElement).getPropertyValue('--ink');
+ x.clearRect(0,0,W,H);x.lineWidth=.7;
+ const grid=[];
+ for(let l=0;l<N;l++){const v=l/(N-1),row=[];
+  for(let p=0;p<=P;p++){const u=p/P,A=shapes[i](v,u,t,g),B=shapes[i+1](v,u,t,g);row.push([A[0]+(B[0]-A[0])*k+px*(8+v*14),A[1]+(B[1]-A[1])*k+py*(8+v*14)])}
+  grid.push(row);x.strokeStyle=`rgba(${ink},${.06+.1*(1-v)})`;x.beginPath();row.forEach(([a,b],p)=>p?x.lineTo(a,b):x.moveTo(a,b));x.stroke()}
+ const mesh=clamp(1-Math.abs(pos-3));
+ if(mesh>.01){x.strokeStyle=`rgba(${ink},${mesh*.08})`;x.fillStyle=`rgba(${ink},${mesh*.22})`;
+  for(let p=0;p<=P;p+=6){x.beginPath();grid.forEach((r,l)=>l?x.lineTo(...r[p]):x.moveTo(...r[p]));x.stroke();grid.forEach(r=>x.fillRect(r[p][0]-1,r[p][1]-1,2,2))}}
+ if(!still)requestAnimationFrame(draw)}
+addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5});
+addEventListener('resize',()=>{size();if(still)draw(0)});
+size();still?draw(0):requestAnimationFrame(draw);
+</script>
 </body>
 </html>
